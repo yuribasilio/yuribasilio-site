@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuri Basilio · Full-Stack Generative AI Developer</title>
+  <meta name="description" content="Full-stack developer building with generative AI, specialized in frontend. React and Next.js at Vodafone, PagBank and Vivo, Node.js and Python on the server. Based in Aveiro, Portugal.">
+  <meta name="theme-color" content="#ECEAE3">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Yuri Basilio · Full-Stack Generative AI Developer">
+  <meta property="og:description" content="Full-stack developer building with generative AI, specialized in frontend. React and Next.js at Vodafone, PagBank and Vivo, Node.js and Python on the server. Based in Aveiro, Portugal.">
+  <meta property="og:image" content="assets/img/portrait-square.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/avatar.jpg">
+  <link rel="alternate" hreflang="en" href="?lang=en">
+  <link rel="alternate" hreflang="pt-BR" href="?lang=pt">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/portrait-plants.jpg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},2500);</script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner wrap">
+      <a class="nav__brand" href="#top" aria-label="Yuri Basilio, back to top">
+        <span class="nav__mono">YB</span>
+        <span class="nav__name">Yuri Basilio</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#numbers" data-i18n="nav.numbers">Results</a>
+        <a href="#stack" data-i18n="nav.stack">Stack</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+      </nav>
+      <div class="nav__end">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" class="lang__btn" data-set-lang="en" aria-pressed="true">EN</button>
+          <span class="lang__sep" aria-hidden="true">/</span>
+          <button type="button" class="lang__btn" data-set-lang="pt" aria-pressed="false">PT</button>
+        </div>
+        <a class="btn btn--small" href="#contact"><span data-i18n="nav.cta">Let's talk</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <ul class="hero__meta mono" data-enter>
+            <li><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Open to full-stack AI roles</span></li>
+            <li><span data-i18n="hero.loc">Aveiro, Portugal</span> · <time class="clock" data-clock>--:--</time></li>
+          </ul>
+
+          <h1 class="hero__name" id="hero-title">
+            <span class="name-line"><span class="name-word" data-variable>Yuri</span></span>
+            <span class="name-line"><span class="name-word" data-variable>Basilio</span></span>
+            <span class="sr-only" data-i18n="hero.role">Full-Stack Generative AI Developer · Frontend specialist</span>
+          </h1>
+
+          <div class="hero__copy">
+            <p class="hero__role mono" data-enter data-i18n="hero.role">Full-Stack Generative AI Developer · Frontend specialist</p>
+            <p class="hero__lead" data-enter data-i18n-html="hero.lead">I build generative AI products end to end, <em>and I go deepest on the frontend.</em></p>
+            <p class="hero__sub" data-enter data-i18n-html="hero.sub">React and Next.js at Vodafone, PagBank and Vivo, with Node.js and Python on the server. In 2026 I completed <strong>eight Anthropic courses</strong> on Claude Code and the Model Context Protocol.</p>
+            <div class="hero__actions" data-enter>
+              <a class="btn btn--solid" href="https://www.linkedin.com/in/yuribasilio/" target="_blank" rel="noopener" data-magnetic>
+                <span data-i18n="hero.cta1">Message me on LinkedIn</span>
+                <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              </a>
+              <a class="btn btn--line" href="#work"><span data-i18n="hero.cta2">See my work</span></a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero__photo" data-hero-photo>
+          <div class="hero__photo-inner">
+            <img src="assets/img/portrait-plants.jpg" width="1066" height="1600" alt="Yuri Basilio, portrait in front of fig leaves" data-i18n-alt="hero.alt" fetchpriority="high">
+          </div>
+          <div class="hero__tag mono" aria-hidden="true">
+            <span>N 40°38′</span><span>W 8°39′</span>
+          </div>
+        </figure>
+      </div>
+      <div class="hero__scroll mono" aria-hidden="true"><span data-i18n="hero.scroll">Scroll</span><i></i></div>
+    </section>
+
+    <!-- ============ INTRO / STATEMENT ============ -->
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="wrap">
+        <h2 class="label mono" id="intro-title"><span class="label__n">01</span><span data-i18n="intro.label">The short version</span></h2>
+        <p class="intro__text" data-scrub-words data-i18n-html="intro.text">I started in 2012, building booking tools and online shops for small businesses in Brasília. Since then I've led <mark>eight developers at Vodafone</mark>, moved <mark>PagBank off AngularJS</mark> and helped rebuild a farm platform that <mark>30,000 people</mark> use. Now I build with <mark>generative AI</mark> across the stack, from the model calls on the server to the interface people judge it by.</p>
+      </div>
+    </section>
+
+    <!-- ============ CLIENTS ============ -->
+    <section class="clients dark" id="clients" aria-labelledby="clients-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="label mono"><span class="label__n">02</span><span data-i18n="clients.label">Companies</span></h2>
+          <p class="sec-title" id="clients-title" data-i18n-html="clients.title">Fourteen years, <em>nine companies.</em></p>
+        </div>
+        <ul class="logo-grid">
+          <li class="logo-cell" data-logo="vodafone"><span class="logo-word logo-word--vodafone">vodafone</span><span class="logo-meta mono"><span data-i18n="sector.telecom">Telecom</span> · UK · 2023–26</span></li>
+          <li class="logo-cell" data-logo="pagbank"><span class="logo-word logo-word--pagbank">PagBank</span><span class="logo-meta mono"><span data-i18n="sector.fintech">Fintech</span> · BR · 2023–25</span></li>
+          <li class="logo-cell" data-logo="vivo"><span class="logo-word logo-word--vivo">vivo</span><span class="logo-meta mono"><span data-i18n="sector.telecom">Telecom</span> · BR · 2022–23</span></li>
+          <li class="logo-cell" data-logo="agriness"><span class="logo-word logo-word--agriness">Agriness</span><span class="logo-meta mono"><span data-i18n="sector.agritech">Agritech</span> · BR · 2022–23</span></li>
+          <li class="logo-cell" data-logo="vetta"><span class="logo-word logo-word--vetta">VETTA</span><span class="logo-meta mono"><span data-i18n="sector.industrial">Industrial software</span> · BR/DE · 2022</span></li>
+          <li class="logo-cell" data-logo="inceres"><span class="logo-word logo-word--inceres">InCeres</span><span class="logo-meta mono"><span data-i18n="sector.agritech">Agritech</span> · BR · 2022</span></li>
+          <li class="logo-cell" data-logo="bitseguros"><span class="logo-word logo-word--bit">Bit Seguros</span><span class="logo-meta mono"><span data-i18n="sector.insurance">Insurance</span> · BR · 2017–19</span></li>
+          <li class="logo-cell" data-logo="april"><span class="logo-word logo-word--april">APRIL</span><span class="logo-meta mono"><span data-i18n="sector.insurance">Insurance</span> · BR · 2016–17</span></li>
+          <li class="logo-cell" data-logo="office"><span class="logo-word logo-word--office">Office Comunicação</span><span class="logo-meta mono"><span data-i18n="sector.agency">Agency</span> · BR · 2012–21</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ NUMBERS ============ -->
+    <section class="numbers" id="numbers" aria-labelledby="numbers-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="label mono"><span class="label__n">03</span><span data-i18n="numbers.label">Results</span></h2>
+          <p class="sec-title" id="numbers-title" data-i18n-html="numbers.title">What changed <em>after it shipped.</em></p>
+        </div>
+        <ol class="stats">
+          <li class="stat">
+            <p class="stat__num"><span data-count="40">40</span><sup>%</sup></p>
+            <p class="stat__txt" data-i18n="numbers.1">Faster page loads at PagBank after moving micro-frontends from AngularJS 1.8 to Next.js.</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="30">30</span><sup>k+</sup></p>
+            <p class="stat__txt" data-i18n="numbers.2">People use the Agriness farm management platform whose frontend I helped modernize.</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="8">8</span></p>
+            <p class="stat__txt" data-i18n="numbers.3">Developers I led and mentored day to day at Vodafone.</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="3">3</span></p>
+            <p class="stat__txt" data-i18n="numbers.4">European markets running the cybersecurity product I was technical lead on.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="label mono"><span class="label__n">04</span><span data-i18n="work.label">Experience</span></h2>
+          <p class="sec-title" id="work-title" data-i18n-html="work.title">Work, <em>2012 to 2026.</em></p>
+        </div>
+
+        <ol class="jobs" data-jobs>
+          <li class="job" data-metric="8" data-metric-key="m.vodafone">
+            <button class="job__head" type="button" aria-expanded="false">
+              <span class="job__year mono">2023–26</span>
+              <span class="job__co">Vodafone</span>
+              <span class="job__role" data-i18n="w1.role">Senior Frontend Developer</span>
+              <span class="job__where mono" data-i18n="w1.where">UK · Remote</span>
+              <span class="job__icon" aria-hidden="true"></span>
+            </button>
+            <div class="job__body"><div class="job__body-inner">
+              <p data-i18n="w1.desc">Technical lead for a team of eight developers, with daily mentoring and architecture calls. Refactored legacy Gatsby and React modules and set one frontend architecture across enterprise applications.</p>
+              <ul class="tags mono"><li>React</li><li>Gatsby</li><li>Apollo GraphQL</li><li>TypeScript</li><li>Context API</li></ul>
+            </div></div>
+          </li>
+          <li class="job" data-metric="40%" data-metric-key="m.pagbank">
+            <button class="job__head" type="button" aria-expanded="false">
+              <span class="job__year mono">2023–25</span>
+              <span class="job__co">PagBank</span>
+              <span class="job__role" data-i18n="w2.role">Senior Frontend Developer</span>
+              <span class="job__where mono" data-i18n="w2.where">Brazil · Remote</span>
+              <span class="job__icon" aria-hidden="true"></span>
+            </button>
+            <div class="job__body"><div class="job__body-inner">
+              <p data-i18n="w2.desc">Migrated micro-frontends from AngularJS 1.8 to Next.js and cut page load time by 40%. Worked against high-availability Node.js services for financial products.</p>
+              <ul class="tags mono"><li>Next.js</li><li>React</li><li>Redux</li><li>AngularJS</li><li>Node.js</li></ul>
+            </div></div>
+          </li>
+          <li class="job" data-metric="ATMA" data-metric-key="m.vivo">
+            <button class="job__head" type="button" aria-expanded="false">
+              <span class="job__year mono">2022–23</span>
+              <span class="job__co">Vivo <small>Telefônica Brasil</small></span>
+              <span class="job__role" data-i18n="w3.role">Senior Software Architect</span>
+              <span class="job__where mono" data-i18n="w3.where">São Paulo · Remote</span>
+              <span class="job__icon" aria-hidden="true"></span>
+            </button>
+            <div class="job__body"><div class="job__body-inner">
+              <p data-i18n="w3.desc">Led architecture for ATMA, a mindfulness app, across the backend, web and mobile teams. Java, React and React Native on Google Cloud, with CI/CD pipelines and automated, monitored releases.</p>
+              <ul class="tags mono"><li>React</li><li>React Native</li><li>NestJS</li><li>Spring Boot</li><li>GCP</li></ul>
+            </div></div>
+          </li>
+          <li class="job" data-metric="30k+" data-metric-key="m.agriness">
+            <button class="job__head" type="button" aria-expanded="false">
+              <span class="job__year mono">2022–23</span>
+              <span class="job__co">Agriness</span>
+              <span class="job__role" data-i18n="w4.role">Senior Frontend Developer</span>
+              <span class="job__where mono" data-i18n="w4.where">Florianópolis · Remote</span>
+              <span class="job__icon" aria-hidden="true"></span>
+            </button>
+            <div class="job__body"><div class="job__body-inner">
+              <p data-i18n="w4.desc">Helped modernize the frontend of a farm management platform with more than 30,000 users. Built modular React components and worked with UX, UI and QA on usability and test coverage.</p>
+              <ul class="tags mono"><li>React</li><li>Angular</li><li>Python</li><li>Pytest</li></ul>
+            </div></div>
+          </li>
+          <li class="job" data-metric="DE" data-metric-key="m.vetta">
+            <button class="job__head" type="button" aria-expanded="false">
+              <span class="job__year mono">2022</span>
+              <span class="job__co">Vetta</span>
+              <span class="job__role" data-i18n="w5.role">Senior Frontend Developer</span>
+              <span class="job__where mono" data-i18n="w5.where">Belo Horizonte · Remote</span>
+              <span class="job__icon" aria-hidden="true"></span>
+            </button>
+            <div class="job__body"><div class="job__body-inner">
+              <p data-i18n="w5.desc">Built a low-code platform for industrial clients in Germany, with React on a .NET backend. Internationalization and accessibility were part of the spec from day one, along with a reusable component library.</p>
+              <ul class="tags mono"><li>React</li><li>MobX</li><li>.NET</li><li>i18n</li><li>a11y</li></ul>
+            </div></div>
+          </li>
+          <li class="job" data-metric="GIS" data-metric-key="m.inceres">
+            <button class="job__head" type="button" aria-expanded="false">
+              <span class="job__year mono">2022</span>
+              <span class="job__co">InCeres</span>
+              <span class="job__role" data-i18n="w6.role">Developer</span>
+              <span class="job__where mono" data-i18n="w6.where">São Paulo · Remote</span>
+              <span class="job__icon" aria-hidden="true"></span>
+            </button>
+            <div class="job__body"><div class="job__body-inner">
+              <p data-i18n="w6.desc">Agricultural mapping with geostatistical analysis and reports. Interactive React visualizations over Node.js and Python, built with the data and product teams to improve harvest forecasts and logistics.</p>
+              <ul class="tags mono"><li>React</li><li>Python</li><li>Flask</li><li>Node.js</li></ul>
+            </div></div>
+          </li>
+          <li class="job" data-metric="2019" data-metric-key="m.office2">
+            <button class="job__head" type="button" aria-expanded="false">
+              <span class="job__year mono">2019–21</span>
+              <span class="job__co">Office Comunicação</span>
+              <span class="job__role" data-i18n="w7.role">Full Stack Engineer</span>
+              <span class="job__where mono" data-i18n="w7.where">Brazil</span>
+              <span class="job__icon" aria-hidden="true"></span>
+            </button>
+            <div class="job__body"><div class="job__body-inner">
+              <p data-i18n="w7.desc">Custom builds for several clients on outsourcing contracts, both new products and maintenance. React, AngularJS, Python and Node.js, often switching stacks between projects.</p>
+              <ul class="tags mono"><li>React</li><li>AngularJS</li><li>Python</li><li>Node.js</li></ul>
+            </div></div>
+          </li>
+          <li class="job" data-metric="iOS · Android" data-metric-key="m.bit">
+            <button class="job__head" type="button" aria-expanded="false">
+              <span class="job__year mono">2017–19</span>
+              <span class="job__co">Bit Seguros</span>
+              <span class="job__role" data-i18n="w8.role">Frontend &amp; Mobile Developer</span>
+              <span class="job__where mono" data-i18n="w8.where">São Paulo</span>
+              <span class="job__icon" aria-hidden="true"></span>
+            </button>
+            <div class="job__body"><div class="job__body-inner">
+              <p data-i18n="w8.desc">Web and mobile apps for mass-market insurance products, wired to internal REST APIs.</p>
+              <ul class="tags mono"><li>AngularJS</li><li>React</li><li>PhoneGap</li><li>Node.js</li></ul>
+            </div></div>
+          </li>
+          <li class="job" data-metric="UI" data-metric-key="m.april">
+            <button class="job__head" type="button" aria-expanded="false">
+              <span class="job__year mono">2016–17</span>
+              <span class="job__co">APRIL</span>
+              <span class="job__role" data-i18n="w9.role">Frontend &amp; Mobile Developer</span>
+              <span class="job__where mono" data-i18n="w9.where">São Paulo</span>
+              <span class="job__icon" aria-hidden="true"></span>
+            </button>
+            <div class="job__body"><div class="job__body-inner">
+              <p data-i18n="w9.desc">Interfaces for digital insurance services, taken from design mockups to responsive components.</p>
+              <ul class="tags mono"><li>AngularJS</li><li>jQuery</li><li>Python</li><li>.NET</li></ul>
+            </div></div>
+          </li>
+          <li class="job" data-metric="2012" data-metric-key="m.office1">
+            <button class="job__head" type="button" aria-expanded="false">
+              <span class="job__year mono">2012–15</span>
+              <span class="job__co">Office Comunicação</span>
+              <span class="job__role" data-i18n="w10.role">Full Stack Developer</span>
+              <span class="job__where mono">Brasília</span>
+              <span class="job__icon" aria-hidden="true"></span>
+            </button>
+            <div class="job__body"><div class="job__body-inner">
+              <p data-i18n="w10.desc">Where it started: booking tools, online shops and internal dashboards for small businesses, in plain JavaScript, jQuery, Python and PHP.</p>
+              <ul class="tags mono"><li>JavaScript</li><li>jQuery</li><li>PHP</li><li>Python</li></ul>
+            </div></div>
+          </li>
+        </ol>
+      </div>
+      <div class="cursor-card mono" aria-hidden="true" data-cursor-card>
+        <span class="cursor-card__num" data-cursor-num></span>
+        <span class="cursor-card__txt" data-cursor-txt></span>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT (photo moment) ============ -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap about__grid">
+        <figure class="about__photo" data-clip-photo>
+          <img src="assets/img/portrait-smile.jpg" width="1066" height="1600" loading="lazy" alt="Yuri Basilio smiling, leaning on a counter" data-i18n-alt="about.alt">
+        </figure>
+        <div class="about__text">
+          <h2 class="label mono"><span class="label__n">05</span><span data-i18n="about.label">About</span></h2>
+          <p class="sec-title" id="about-title" data-i18n-html="about.title">A communication degree <em>in an engineering career.</em></p>
+          <p class="about__body" data-i18n="about.body">I studied Communication at Centro Universitário ICESP before I wrote code for a living. It shows in code review: my feedback says what to change and why, and mentoring takes up part of every week.</p>
+          <dl class="facts">
+            <div><dt class="mono" data-i18n="about.f1k">Education</dt><dd data-i18n="about.f1v">B.A. Communication, ICESP, 2006–2010</dd></div>
+            <div><dt class="mono" data-i18n="about.f2k">Languages</dt><dd data-i18n="about.f2v">Portuguese (native), English (advanced), Spanish (basic)</dd></div>
+            <div><dt class="mono" data-i18n="about.f3k">Works with</dt><dd data-i18n="about.f3v">Product, UX and QA teams, in Agile and Scrum</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="stack dark" id="stack" aria-labelledby="stack-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="label mono"><span class="label__n">06</span><span data-i18n="stack.label">Stack</span></h2>
+          <p class="sec-title" id="stack-title" data-i18n-html="stack.title">The tools <em>I reach for first.</em></p>
+        </div>
+        <div class="stack__grid">
+          <div class="stack__group">
+            <h3 class="stack__h mono" data-i18n="stack.g1">Interface</h3>
+            <ul class="stack__list"><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript ES6+</li><li>Gatsby</li><li>Angular</li><li>Tailwind CSS</li><li>HTML &amp; CSS</li><li>React Native</li><li>Figma</li></ul>
+          </div>
+          <div class="stack__group stack__group--ai">
+            <h3 class="stack__h mono" data-i18n="stack.g6">Generative AI</h3>
+            <ul class="stack__list"><li>Claude API</li><li>Claude Code</li><li>Model Context Protocol</li><li data-i18n="stack.agents">AI-assisted development</li></ul>
+          </div>
+          <div class="stack__group">
+            <h3 class="stack__h mono" data-i18n="stack.g2">State &amp; data</h3>
+            <ul class="stack__list"><li>GraphQL · Apollo</li><li>REST APIs</li><li>Redux</li><li>MobX</li><li>Zustand</li><li>React Query</li></ul>
+          </div>
+          <div class="stack__group">
+            <h3 class="stack__h mono" data-i18n="stack.g3">Back end</h3>
+            <ul class="stack__list"><li>Node.js</li><li>NestJS</li><li>Python</li><li>PostgreSQL</li><li>MongoDB</li></ul>
+          </div>
+          <div class="stack__group">
+            <h3 class="stack__h mono" data-i18n="stack.g4">Delivery</h3>
+            <ul class="stack__list"><li>Docker</li><li>CI/CD</li><li>Webpack</li><li>Git</li><li>AWS</li><li>GCP</li><li>Azure</li></ul>
+          </div>
+          <div class="stack__group">
+            <h3 class="stack__h mono" data-i18n="stack.g5">Quality</h3>
+            <ul class="stack__list"><li>Jest</li><li>Testing Library</li><li data-i18n="stack.a11y">Accessibility</li><li data-i18n="stack.i18n">Internationalization</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEARNING + WRITING ============ -->
+    <section class="learn" id="learning" aria-labelledby="learn-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="label mono"><span class="label__n">07</span><span data-i18n="learn.label">Certifications</span></h2>
+          <p class="sec-title" id="learn-title" data-i18n-html="learn.title">Eight Anthropic certificates, <em>verified.</em></p>
+        </div>
+        <div class="learn__grid">
+          <div class="certs">
+            <p class="certs__intro" data-i18n="learn.intro">All eight were issued by Anthropic in November 2026, from Claude Code to the Model Context Protocol. Each card opens its public verification page.</p>
+            <ol class="certs__grid">
+              <li>
+                <a class="cert" href="https://academy.claude.com/verify/82881d3d295a706de99180be09b90d25" target="_blank" rel="noopener">
+                  <span class="cert__top mono"><span class="cert__n">01</span><span>Claude Academy</span></span>
+                  <span class="cert__title">Claude Code in Action</span>
+                  <span class="cert__foot mono">
+                    <span class="cert__meta"><span data-i18n="cert.issued">Anthropic · Nov 2026</span><span class="cert__id"><span data-i18n="cert.id">ID</span> 82881d3d295a706de99180be09b90d25</span></span>
+                    <span class="cert__verify"><span data-i18n="cert.verify">Verify</span><svg class="cert__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="cert" href="https://academy.claude.com/verify/4b5db62cf2d67d20a76ea291467aa075" target="_blank" rel="noopener">
+                  <span class="cert__top mono"><span class="cert__n">02</span><span>Claude Academy</span></span>
+                  <span class="cert__title">Introduction to Model Context Protocol</span>
+                  <span class="cert__foot mono">
+                    <span class="cert__meta"><span data-i18n="cert.issued">Anthropic · Nov 2026</span><span class="cert__id"><span data-i18n="cert.id">ID</span> 4b5db62cf2d67d20a76ea291467aa075</span></span>
+                    <span class="cert__verify"><span data-i18n="cert.verify">Verify</span><svg class="cert__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="cert" href="https://academy.claude.com/verify/3024f7fa2dbc1fdbf911340c43d50e8b" target="_blank" rel="noopener">
+                  <span class="cert__top mono"><span class="cert__n">03</span><span>Claude Academy</span></span>
+                  <span class="cert__title">AI Fluency for Builders</span>
+                  <span class="cert__foot mono">
+                    <span class="cert__meta"><span data-i18n="cert.issued">Anthropic · Nov 2026</span><span class="cert__id"><span data-i18n="cert.id">ID</span> 3024f7fa2dbc1fdbf911340c43d50e8b</span></span>
+                    <span class="cert__verify"><span data-i18n="cert.verify">Verify</span><svg class="cert__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="cert" href="https://academy.claude.com/verify/86bb742bc2dbe1daaa75173aae8ed460" target="_blank" rel="noopener">
+                  <span class="cert__top mono"><span class="cert__n">04</span><span>Claude Academy</span></span>
+                  <span class="cert__title">Claude Code 101</span>
+                  <span class="cert__foot mono">
+                    <span class="cert__meta"><span data-i18n="cert.issued">Anthropic · Nov 2026</span><span class="cert__id"><span data-i18n="cert.id">ID</span> 86bb742bc2dbe1daaa75173aae8ed460</span></span>
+                    <span class="cert__verify"><span data-i18n="cert.verify">Verify</span><svg class="cert__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="cert" href="https://academy.claude.com/verify/0a812a8d864069eadb7e0110b971bba7" target="_blank" rel="noopener">
+                  <span class="cert__top mono"><span class="cert__n">05</span><span>Claude Academy</span></span>
+                  <span class="cert__title">Claude Platform 101</span>
+                  <span class="cert__foot mono">
+                    <span class="cert__meta"><span data-i18n="cert.issued">Anthropic · Nov 2026</span><span class="cert__id"><span data-i18n="cert.id">ID</span> 0a812a8d864069eadb7e0110b971bba7</span></span>
+                    <span class="cert__verify"><span data-i18n="cert.verify">Verify</span><svg class="cert__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="cert" href="https://academy.claude.com/verify/9c5d8eafd5dfc48b33ec1a71c40203f0" target="_blank" rel="noopener">
+                  <span class="cert__top mono"><span class="cert__n">06</span><span>Claude Academy</span></span>
+                  <span class="cert__title">Claude 101</span>
+                  <span class="cert__foot mono">
+                    <span class="cert__meta"><span data-i18n="cert.issued">Anthropic · Nov 2026</span><span class="cert__id"><span data-i18n="cert.id">ID</span> 9c5d8eafd5dfc48b33ec1a71c40203f0</span></span>
+                    <span class="cert__verify"><span data-i18n="cert.verify">Verify</span><svg class="cert__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="cert" href="https://verify.skilljar.com/c/o2cc6fatngrf" target="_blank" rel="noopener">
+                  <span class="cert__top mono"><span class="cert__n">07</span><span data-i18n="cert.completion">Certificate of completion</span></span>
+                  <span class="cert__title">AI Capabilities and Limitations</span>
+                  <span class="cert__foot mono">
+                    <span class="cert__meta"><span data-i18n="cert.issued">Anthropic · Nov 2026</span><span class="cert__id"><span data-i18n="cert.id">ID</span> o2cc6fatngrf</span></span>
+                    <span class="cert__verify"><span data-i18n="cert.verify">Verify</span><svg class="cert__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="cert" href="https://verify.skilljar.com/c/uk4h8bpzd8xr" target="_blank" rel="noopener">
+                  <span class="cert__top mono"><span class="cert__n">08</span><span data-i18n="cert.completion">Certificate of completion</span></span>
+                  <span class="cert__title">Claude 101</span>
+                  <span class="cert__foot mono">
+                    <span class="cert__meta"><span data-i18n="cert.issued">Anthropic · Nov 2026</span><span class="cert__id"><span data-i18n="cert.id">ID</span> uk4h8bpzd8xr</span></span>
+                    <span class="cert__verify"><span data-i18n="cert.verify">Verify</span><svg class="cert__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                  </span>
+                </a>
+              </li>
+            </ol>
+          </div>
+          <div class="notes">
+            <h3 class="notes__h mono" data-i18n="learn.notesh">What I write about on LinkedIn</h3>
+            <ul class="notes__list">
+              <li><a href="https://www.linkedin.com/in/yuribasilio/recent-activity/all/" target="_blank" rel="noopener"><span data-i18n="learn.n1">Zustand for global state in React</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+              <li><a href="https://www.linkedin.com/in/yuribasilio/recent-activity/all/" target="_blank" rel="noopener"><span data-i18n="learn.n2">Cache invalidation in React Query</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+              <li><a href="https://www.linkedin.com/in/yuribasilio/recent-activity/all/" target="_blank" rel="noopener"><span data-i18n="learn.n3">Native routing in React 19</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+              <li><a href="https://www.linkedin.com/in/yuribasilio/recent-activity/all/" target="_blank" rel="noopener"><span data-i18n="learn.n4">When to adopt the use() hook</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLACE ============ -->
+    <section class="place" id="place" aria-labelledby="place-title">
+      <figure class="place__photo" data-place-photo>
+        <img src="assets/img/portugal.jpg" width="1500" height="2000" loading="lazy" alt="Yuri Basilio outdoors in Portugal on an autumn day" data-i18n-alt="place.alt">
+      </figure>
+      <div class="wrap place__inner">
+        <h2 class="label mono label--light"><span class="label__n">08</span><span data-i18n="place.label">Location</span></h2>
+        <p class="place__title" id="place-title" data-i18n-html="place.title">Based in Aveiro, <em>Portugal.</em></p>
+        <p class="place__body" data-i18n="place.body">I work remotely with teams in the UK, Brazil and Germany. Portugal shares the UK's time zone and overlaps most of Brazil's working day.</p>
+        <p class="place__clock mono"><span data-i18n="place.now">Now in Aveiro</span> <time data-clock data-clock-seconds>--:--:--</time></p>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact dark" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact__inner">
+        <h2 class="label mono"><span class="label__n">09</span><span data-i18n="contact.label">Contact</span></h2>
+        <p class="contact__eyebrow" data-i18n="contact.eyebrow">Hiring a full-stack generative AI developer?</p>
+        <a class="contact__big" id="contact-title" href="https://www.linkedin.com/in/yuribasilio/" target="_blank" rel="noopener" data-magnetic-big>
+          <span class="contact__word" data-variable data-i18n="contact.big">Let's talk</span>
+          <svg class="contact__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a>
+        <div class="contact__row">
+          <a class="btn btn--light" href="https://www.linkedin.com/in/yuribasilio/" target="_blank" rel="noopener" data-magnetic><span data-i18n="contact.cta">Message me on LinkedIn</span></a>
+          <!-- PENDENTE: e-mail profissional. Quando houver, adicionar aqui:
+          <a class="btn btn--line-light" href="mailto:SEU-EMAIL">Email me</a> -->
+          <p class="contact__note mono" data-i18n="contact.note">In English or Portuguese.</p>
+        </div>
+      </div>
+      <footer class="footer wrap mono">
+        <span>© 2026 Yuri Basilio</span>
+        <span data-i18n="footer.made">Hand-built in HTML, CSS and GSAP</span>
+        <a href="#top" data-i18n="footer.top">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
