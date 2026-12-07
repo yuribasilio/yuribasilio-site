@@ -1,0 +1,74 @@
+name: Deploy (HostGator)
+
+# Publica o site na HostGator por FTP/FTPS quando algo entra na main.
+# Também pode ser disparado à mão (Actions > Deploy > Run workflow), com opção de simulação.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simulação: lista o que seria enviado, sem enviar"
+        type: boolean
+        default: false
+
+# Um deploy por vez; um novo push espera o anterior terminar (sem cancelar no meio do envio)
+concurrency:
+  group: deploy-hostgator
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: main
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # As páginas internas são geradas por scripts/build.mjs e versionadas.
+      # Se o build gerar algo diferente do que está no repositório, o deploy para.
+      - name: Conferir que as páginas geradas estão atualizadas
+        run: |
+          npm run build
+          if ! git diff --exit-code --stat; then
+            echo "::error::As páginas geradas estão desatualizadas. Rode 'npm run build' e commite o resultado."
+            exit 1
+          fi
+
+      # Monta em _site só o que vai para o ar (sem código-fonte, build, skills e .md)
+      - name: Preparar os arquivos do site
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          rsync -a \
+            --exclude='_site/' --exclude='.git/' --exclude='.github/' --exclude='.claude/' \
+            --exclude='node_modules/' --exclude='scripts/' \
+            --exclude='package.json' --exclude='package-lock.json' --exclude='skills-lock.json' \
+            --exclude='*.md' --exclude='*.zip' --exclude='.DS_Store' --exclude='.gitignore' \
+            ./ _site/
+          echo "Arquivos a enviar: $(find _site -type f | wc -l)"
+
+      # Envia só o que mudou desde o último deploy (estado guardado no servidor em
+      # .ftp-deploy-sync-state.json). Na primeira vez, envia tudo.
+      - name: Enviar para a HostGator
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT || '21' }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./_site/
+          server-dir: ${{ vars.FTP_SERVER_DIR }}
+          dry-run: ${{ inputs.dry_run || false }}
