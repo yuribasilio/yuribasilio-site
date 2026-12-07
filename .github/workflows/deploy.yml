@@ -31,30 +31,14 @@ jobs:
       - name: Baixar o código
         uses: actions/checkout@v4
 
-      - name: Instalar o Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      # As páginas internas são geradas por scripts/build.mjs e versionadas.
-      # Se o build gerar algo diferente do que está no repositório, o deploy para.
-      - name: Conferir que as páginas geradas estão atualizadas
-        run: |
-          npm run build
-          if ! git diff --exit-code --stat; then
-            echo "::error::As páginas geradas estão desatualizadas. Rode 'npm run build' e commite o resultado."
-            exit 1
-          fi
-
-      # Monta em _site só o que vai para o ar (sem código-fonte, build, skills e .md)
+      # O site é estático (HTML, CSS e JS puros) e não tem build: vai para o ar como está.
+      # Monta em _site só o que vai para o ar (sem .git, .github, skills e .md)
       - name: Preparar os arquivos do site
         run: |
           set -euo pipefail
           mkdir -p _site
           rsync -a \
             --exclude='_site/' --exclude='.git/' --exclude='.github/' --exclude='.claude/' \
-            --exclude='node_modules/' --exclude='scripts/' \
-            --exclude='package.json' --exclude='package-lock.json' --exclude='skills-lock.json' \
             --exclude='*.md' --exclude='*.zip' --exclude='.DS_Store' --exclude='.gitignore' \
             ./ _site/
           echo "Arquivos a enviar: $(find _site -type f | wc -l)"
