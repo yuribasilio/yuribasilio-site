@@ -173,6 +173,8 @@ Sistema plano. A profundidade vem da alternância papel/noite e de linhas de 1px
 - Rótulo de seção (`.label`): número em mono, traço de 28px e nome
 - Lista de trabalhos (`.job`): cabeçalho é um `<button>` com `aria-expanded`; o corpo abre animando `grid-template-rows` de `0fr` para `1fr` em 0.5s. No hover, um fundo sobe de baixo (`scaleY`)
 - Cartão de métrica (`.cursor-card`): segue o cursor sobre a lista de trabalhos, mostra o `data-metric` da empresa. Escondido em telas de toque
+- Grade de empresas (`.logo-grid`): as onze empresas aparecem escritas, seguidas de uma célula com um "+" desenhado em CSS ("Next company"), que leva ao Contato e gira 90° no hover, todas no mesmo tamanho e peso, sem logo
+- Parceiros (`.partners`): seção em fundo `--leaf` com texto de agradecimento e os sete logos oficiais (Airbus, Capgemini Engineering, Vodafone, PagBank, Vivo, Vetta e April Seguros) numa faixa de 7 colunas (4 no tablet, 2 no celular, com o último ocupando a linha inteira). O arquivo em `assets/logos/` é usado como máscara CSS, e a cor vem de `--paper`, sem a cor original da marca. `--r` é a proporção do desenho e `--k` corrige o tamanho óptico de cada logo. No hover, o logo sobe 4px e fica com opacidade total
 - Cartão de certificado (`.cert`): número, título, emissor, ID e link "Verify" para a página pública de verificação
 - Links de texto: sublinhado de 1px que cresce da esquerda no hover
 - Seletor de idioma: dois botões EN/PT com `aria-pressed`; a troca faz um fade de 0.16s para fora e 0.28s para dentro
@@ -190,5 +192,6 @@ Não faça:
 - Adicionar sombras, gradientes decorativos ou cores fora da paleta
 - Trocar as fontes ou adicionar uma quarta família
 - Usar ilustração, ícone decorativo ou foto de banco de imagens
+- Mostrar logos de empresas com a cor original ou redesenhados; usar só o arquivo oficial, em uma cor
 - Criar efeitos que dependam de hover sem alternativa em telas de toque
 - Colocar Three.js ou shader sem pedido explícito; o site é editorial

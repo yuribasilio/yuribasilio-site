@@ -49,6 +49,11 @@
       const key = el.dataset.i18nAlt;
       el.alt = lang === 'pt' && PT[key] ? PT[key] : el.dataset.enAlt;
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      if (el.dataset.enAria === undefined) el.dataset.enAria = el.getAttribute('aria-label') || '';
+      const key = el.dataset.i18nAria;
+      el.setAttribute('aria-label', lang === 'pt' && PT[key] ? PT[key] : el.dataset.enAria);
+    });
     root.lang = lang === 'pt' ? 'pt-BR' : 'en';
     root.dataset.lang = lang;
     document.title = META[lang].title;
@@ -119,7 +124,7 @@
     const w = word.getBoundingClientRect().width;
     word.classList.remove('is-measuring');
     const avail = box.getBoundingClientRect().width - (arrow ? arrow.getBoundingClientRect().width + 20 : 0);
-    const size = Math.max(48, Math.min(280, (avail / w) * 100 * 0.98));
+    const size = Math.max(30, Math.min(280, (avail / w) * 100 * 0.98));
     word.style.setProperty('--big-size', size.toFixed(1) + 'px');
   }
 
