@@ -6,6 +6,52 @@ Site-perfil profissional de Yuri Basilio, desenvolvedor full-stack de IA generat
 
 O site é uma extensão do perfil do LinkedIn (https://www.linkedin.com/in/yuribasilio/). Não tem formulário, e-mail nem outro canal de contato. Toda ação de contato termina no LinkedIn.
 
+## Documentos do projeto
+
+Ler o documento da área antes de mexer nela:
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `DESIGN.md` | cores, tipografia, layout, componentes e movimento (formato lido pela skill `impeccable`) |
+| `STYLE.md` | voz dos textos, idiomas e convenções de HTML, CSS e JavaScript |
+| `BRANCHING.md` | padrão de branch `<tipo>/YURI-<número>`, escopos de commit e fluxo até o merge |
+| `README.md` | apresentação do repositório e como rodar |
+
+## Skills por tipo de pedido
+
+Sempre que um pedido se encaixar numa linha abaixo, acionar a skill correspondente antes de responder ou editar, e dizer em uma linha qual foi usada. Não pular a skill por o pedido parecer simples.
+
+| Pedido | Skill |
+| --- | --- |
+| Abrir uma branch | `git-branch` |
+| Fazer commit | `git-commit` |
+| Fazer push e abrir PR | `git-push` |
+| Mexer em qualquer texto (site, README, docs, PR) | `copywriting` e, por último, `humanizer` |
+| Mexer no design (layout, cores, tipografia, componentes, polimento) | `design-taste-frontend` (taste-skill) e `impeccable` |
+| Animação e movimento | `gsap-*`, pela mais específica (`gsap-scrolltrigger` para scroll, `gsap-timeline` para sequências) |
+| Cena 3D ou modelo | `threejs-*` e, para gerar a cena a partir de uma imagem, `img2threejs` |
+
+Regras:
+
+- Texto: `copywriting` define mensagem e ordem; `humanizer` faz a revisão final. As duas sempre, a menos que o Yuri peça para pular
+- Design: seguir `DESIGN.md`. A `impeccable` lê esse arquivo; se o visual mudar, atualizar o `DESIGN.md` no mesmo commit
+- Git: não rodar `git switch -c`, `git commit` ou `git push` por fora das skills. Elas aplicam o padrão do `BRANCHING.md`
+- Quando um pedido envolve mais de uma área (por exemplo, uma seção nova com texto e animação), acionar as skills de cada área
+
+## Skills instaladas
+
+Ficam em `.claude/skills/`, pasta ignorada pelo git. São cópias de `../.claude/skills` e de `~/.claude/skills`; mudanças nas origens não chegam aqui sozinhas.
+
+| Grupo | Skills |
+| --- | --- |
+| Git | `git-branch`, `git-commit`, `git-push` |
+| Texto | `copywriting`, `humanizer` |
+| Design | `design-taste-frontend`, `impeccable` |
+| GSAP (8) | `gsap-core`, `gsap-frameworks`, `gsap-performance`, `gsap-plugins`, `gsap-react`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-utils` |
+| Three.js (14) | `threejs-animation`, `threejs-asset-pipeline`, `threejs-fundamentals`, `threejs-geometry`, `threejs-interaction`, `threejs-lighting`, `threejs-loaders`, `threejs-materials`, `threejs-performance`, `threejs-postprocessing`, `threejs-react-three-fiber`, `threejs-shaders`, `threejs-textures`, `img2threejs` |
+
+Pendente: `git-branch`, `git-commit` e `git-push` vieram do projeto da clínica. Já usam o padrão `YURI-<número>`, mas ainda citam o repositório `novo-capital-imagem`, escopos como `exames` e `convenios`, `scripts/build.mjs` e o hook `.claude/hooks/check-message.py`, que não existem aqui. Os escopos válidos deste site estão no `BRANCHING.md`.
+
 ## Conexão com o LinkedIn
 
 Links que apontam para o LinkedIn hoje, todos com `target="_blank" rel="noopener"`:
@@ -23,7 +69,7 @@ Regras:
 - Não inventar cargos, métricas, depoimentos nem certificados. Quando faltar um dado, marcar como pendente e perguntar
 - Um CTA novo de contato aponta para o perfil do LinkedIn. Não criar outro canal sem pedido explícito
 - Ao mudar o texto do hero ou da seção Sobre, conferir se o título e o resumo do LinkedIn continuam dizendo a mesma coisa, e avisar se não
-- Os certificados linkam para a página pública de verificação (academy.claude.com ou verify.skilljar.com) e mostram o ID. Certificado novo entra do mesmo jeito, com link verificável
+- Os certificados linkam para a página pública de verificação (academy.claude.com ou verify.skilljar.com) e mostram o ID. Certificado novo entra do mesmo jeito
 
 ## Stack e estrutura
 
@@ -35,62 +81,25 @@ css/style.css       estilos, tokens de cor e tipografia
 js/i18n.js          traduções para pt-BR (window.I18N_PT)
 js/main.js          idioma, relógio, animações e interações
 assets/img/         retratos, avatar (favicon) e foto de Portugal
-README.md           documentação para quem chega ao repositório
 ```
 
 Para rodar: `python3 -m http.server 8000` na raiz e abrir `http://localhost:8000`.
 
-## Seções da página
+Seções, nesta ordem: Em poucas linhas, Empresas, Resultados, Experiência (2012 a 2026), Sobre, Stack, Certificações, Localização e Contato.
 
-Numeradas na interface, nesta ordem: Em poucas linhas, Empresas, Resultados, Experiência (2012 a 2026), Sobre, Stack, Certificações, Localização e Contato. Os IDs das âncoras do menu são `#work`, `#numbers`, `#stack` e `#about`; o contato é `#contact`.
+Idiomas: inglês no HTML, pt-BR em `js/i18n.js` com a mesma chave (`data-i18n`, `data-i18n-html`, `data-i18n-alt`). Todo texto novo existe nas duas línguas. A ordem de escolha é `?lang=` na URL, depois `localStorage` (`yb-lang`), depois inglês.
 
-Na Experiência, cada empresa é um `<li class="job">` com `data-metric` e `data-metric-key`, que alimentam o cartão de métrica que segue o cursor.
+GSAP 3.13, ScrollTrigger e Lenis 1.3.4 vêm do jsDelivr. O site precisa funcionar sem eles e respeitar `prefers-reduced-motion`.
 
-## Idiomas
+## Regras gerais
 
-O inglês é a língua principal e fica escrito no HTML. O português do Brasil fica em `js/i18n.js`.
-
-- `data-i18n="chave"` troca o texto; `data-i18n-html="chave"` troca o HTML interno (para `<em>`, `<strong>`, `<mark>`)
-- Todo texto novo ou alterado precisa existir nas duas línguas: no HTML em inglês e com a mesma chave em `window.I18N_PT`
-- Ordem de escolha do idioma: `?lang=` na URL, depois `localStorage` (`yb-lang`), depois inglês
-- O `<title>` e a meta description por idioma ficam no objeto `META` de `js/main.js`
-
-## Visual e movimento
-
-- Fontes: Archivo (display), Instrument Serif (itálicos) e JetBrains Mono (rótulos), via Google Fonts
-- Cores em variáveis no `:root` de `css/style.css`, tiradas das fotos: `--paper`, `--ink`, `--leaf` (verde da figueira), `--shirt` (azul da camisa). Usar os tokens, não cores soltas
-- GSAP 3.13, ScrollTrigger e Lenis 1.3.4 vêm do jsDelivr com versão fixa
-- O site precisa funcionar sem GSAP (aparece sem animação) e respeitar `prefers-reduced-motion`. Efeitos de cursor só rodam com mouse (`finePointer`)
-
-## Textos
-
-- Responder e escrever em português do Brasil, com acentuação correta. O conteúdo do site é escrito em inglês e traduzido para pt-BR
-- Todo texto do site passa por `copywriting` e, por último, por `humanizer`, a menos que o usuário peça para pular
-- Tom do site: primeira pessoa, frases curtas e fatos verificáveis (empresa, número, ano)
-
-## Skills instaladas
-
-Ficam em `.claude/skills/` (pasta ignorada pelo git; são cópias de `../.claude/skills` e de `~/.claude/skills`).
-
-| Skill | Quando usar |
-| --- | --- |
-| `copywriting`, `humanizer` | Escrever ou revisar qualquer texto do site |
-| `design-taste-frontend`, `impeccable` | Criar, revisar ou polir layout e interface |
-| `gsap-*` (8) | Animações, timelines e ScrollTrigger |
-| `threejs-*` (13), `img2threejs` | Cenas 3D, se o site ganhar alguma |
-| `git-branch`, `git-commit`, `git-push` | Fluxo de versionamento |
-
-Fluxo de versionamento: `/git-branch` cria `<tipo>/YURI-<número>`, `/git-commit` agrupa e commita em Conventional Commits, `/git-push` envia e abre o PR.
-
-Pendente: as três skills `git-*` vieram do projeto da clínica e ainda citam o repositório `novo-capital-imagem`, escopos como `exames` e `convenios`, `scripts/build.mjs` e o hook `.claude/hooks/check-message.py`, que não existem aqui. Adaptar antes de usar.
-
-## Git
-
+- Responder e escrever em português do Brasil, com acentuação correta. Termos técnicos e nomes de código ficam no original
+- Não fazer push, publicar nem abrir PR sem confirmação explícita, exceto quando o Yuri chamar `/git-push`
 - Repositório: `yuribasilio/yuribasilio-site`, branch padrão `main`, remote `origin`
-- Não fazer push, publicar nem abrir PR sem confirmação explícita, exceto quando o usuário chamar `/git-push`
 
 ## Pendências conhecidas
 
 - Endereço publicado do site: ainda não definido
 - `og:image` usa caminho relativo (`assets/img/portrait-square.jpg`); trocar pela URL completa quando o endereço existir, para a prévia funcionar no LinkedIn
 - Licença do código e das fotos: não definida
+- Confirmar a North Star proposta no `DESIGN.md`
