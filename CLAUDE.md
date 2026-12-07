@@ -81,11 +81,12 @@ css/style.css       estilos, tokens de cor e tipografia
 js/i18n.js          traduções para pt-BR (window.I18N_PT)
 js/main.js          idioma, relógio, animações e interações
 assets/img/         retratos, avatar (favicon) e foto de Portugal
+assets/logos/       logos oficiais das sete empresas da seção Parceiros (uma cor, usados como máscara)
 ```
 
 Para rodar: `python3 -m http.server 8000` na raiz e abrir `http://localhost:8000`.
 
-Seções, nesta ordem: Em poucas linhas, Empresas, Resultados, Experiência (2012 a 2026), Sobre, Stack, Certificações, Localização e Contato.
+Seções, nesta ordem: Em poucas linhas, Empresas, Resultados, Experiência (2012 a 2026), Parceiros, Sobre, Stack, Certificações, Localização e Contato.
 
 Idiomas: inglês no HTML, pt-BR em `js/i18n.js` com a mesma chave (`data-i18n`, `data-i18n-html`, `data-i18n-alt`). Todo texto novo existe nas duas línguas. A ordem de escolha é `?lang=` na URL, depois `localStorage` (`yb-lang`), depois inglês.
 
