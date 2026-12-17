@@ -60,6 +60,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 
 .wrap { width: 100%; max-width: 1520px; margin-inline: auto; padding-inline: var(--pad); }
 .mono { font-family: var(--f-mono); font-size: 12px; letter-spacing: .02em; text-transform: uppercase; font-weight: 400; }
+.nb { white-space: nowrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .skip {
@@ -89,11 +90,18 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .btn--solid { background: var(--ink); color: var(--paper); }
 .btn--line { border: 1px solid var(--line); }
 .btn--light { background: var(--on-night); color: var(--ink); }
+.btn--line-light { border: 1px solid color-mix(in srgb, var(--on-night) 36%, transparent); }
+.btn__down { flex: none; width: 15px; height: 15px; transition: transform .3s var(--ease-out); }
+.cv-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-left: 10px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.cv-link span { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: background-size .35s var(--ease-out); }
 .btn--small { --h: 40px; padding: 0 18px; font-size: 14px; background: var(--ink); color: var(--paper); }
 @media (hover: hover) and (pointer: fine) {
   .btn--solid:hover, .btn--small:hover { background: var(--leaf); }
   .btn--line:hover { border-color: var(--ink); }
   .btn--light:hover { background: var(--shirt); }
+  .btn--line-light:hover { border-color: var(--on-night); }
+  .btn:hover .btn__down, .cv-link:hover .btn__down { transform: translateY(2px); }
+  .cv-link:hover { color: var(--leaf); }
   .btn:hover .btn__arrow { transform: translate(2px, -2px); }
 }
 
@@ -169,7 +177,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .hero__lead em { color: var(--leaf); font-size: 1.08em; }
 .hero__sub { color: var(--ink-2); max-width: 520px; text-wrap: pretty; }
 .hero__sub strong { font-weight: 600; color: var(--ink); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px; }
 
 .hero__photo { grid-column: 8 / span 5; position: relative; min-height: 0; }
 .hero__photo-inner { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius); background: var(--paper-2); }
@@ -285,20 +293,17 @@ main > section { position: relative; }
   height: calc(var(--u) * var(--k));
   width: calc(var(--u) * var(--k) * var(--r));
   max-width: 100%;
-  background-color: var(--paper);
+  object-fit: contain;
   opacity: .9;
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-  -webkit-mask-position: center; mask-position: center;
-  -webkit-mask-size: contain; mask-size: contain;
   transition: transform .5s var(--ease-out), opacity .4s var(--ease-out);
 }
-.partner-mark--vodafone { --r: 4.05; --k: 1;    -webkit-mask-image: url(../assets/logos/vodafone.svg); mask-image: url(../assets/logos/vodafone.svg); }
-.partner-mark--pagbank  { --r: 4.28; --k: .97;  -webkit-mask-image: url(../assets/logos/pagbank.svg);  mask-image: url(../assets/logos/pagbank.svg); }
-.partner-mark--vivo     { --r: 3.22; --k: 1.1;  -webkit-mask-image: url(../assets/logos/vivo.svg);     mask-image: url(../assets/logos/vivo.svg); }
-.partner-mark--vetta    { --r: 3.52; --k: 1.12; -webkit-mask-image: url(../assets/logos/vetta.svg);    mask-image: url(../assets/logos/vetta.svg); }
-.partner-mark--airbus   { --r: 5.4;  --k: .74;  -webkit-mask-image: url(../assets/logos/airbus.svg);   mask-image: url(../assets/logos/airbus.svg); }
-.partner-mark--capgemini { --r: 8.33; --k: .8;  -webkit-mask-image: url(../assets/logos/capgemini.svg); mask-image: url(../assets/logos/capgemini.svg); }
-.partner-mark--april    { --r: 4.24; --k: 1;    -webkit-mask-image: url(../assets/logos/april.svg);    mask-image: url(../assets/logos/april.svg); }
+.partner-mark--vodafone { --r: 4.05; --k: 1; }
+.partner-mark--pagbank  { --r: 4.28; --k: .97; }
+.partner-mark--vivo     { --r: 3.22; --k: 1.1; }
+.partner-mark--vetta    { --r: 3.52; --k: 1.12; }
+.partner-mark--airbus   { --r: 5.4;  --k: .74; }
+.partner-mark--capgemini { --r: 8.33; --k: .8; }
+.partner-mark--april    { --r: 4.24; --k: 1; }
 @media (hover: hover) and (pointer: fine) {
   .partners__item:hover .partner-mark { transform: translateY(-4px); opacity: 1; }
 }
@@ -451,6 +456,13 @@ main > section { position: relative; }
 .contact__word .ch { --wght: 700; }
 .contact__arrow { flex: none; width: clamp(48px, 9vw, 160px); height: clamp(48px, 9vw, 160px); color: var(--shirt); transition: transform .5s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .contact__big:hover .contact__arrow { transform: translate(8%, -8%) rotate(0deg) scale(1.05); } }
+.contact__url {
+  width: fit-content; max-width: 100%; min-height: 44px; display: flex; align-items: center;
+  font-size: clamp(20px, 1.9vw, 30px); letter-spacing: -.02em; color: var(--shirt);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em;
+  text-decoration-color: color-mix(in srgb, var(--shirt) 45%, transparent); transition: text-decoration-color .25s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .contact__url:hover { text-decoration-color: currentColor; } }
 .contact__row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 .contact__note { color: var(--on-night-muted); }
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding-top: 22px; padding-bottom: 28px; margin-top: clamp(64px, 12vh, 140px); border-top: 1px solid var(--line-night); color: var(--on-night-muted); }
@@ -504,6 +516,7 @@ main > section { position: relative; }
   body { font-size: 16px; }
   .btn { --h: 50px; }
   .hero__actions .btn { width: 100%; justify-content: center; }
+  .cv-link { margin-inline: auto; }
   .nav__end { gap: 10px; }
   .nav__end .btn--small { display: none; }
   .stats { grid-template-columns: 1fr; }

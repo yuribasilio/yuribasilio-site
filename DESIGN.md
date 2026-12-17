@@ -169,13 +169,16 @@ Sistema plano. A profundidade vem da alternância papel/noite e de linhas de 1px
 
 ## Components
 
-- Botões (`.btn`): altura 52px, pílula, peso 500 em 15px. Variantes `--solid`, `--line`, `--light` e `--small` (40px). Ao pressionar, `scale(.97)`. Com mouse, os botões marcados com `data-magnetic` seguem o cursor (0.45s, `power3.out`)
+- Botões (`.btn`): altura 52px, pílula, peso 500 em 15px. Variantes `--solid`, `--line`, `--light`, `--line-light` (contorno claro, para fundo escuro) e `--small` (40px). Ao pressionar, `scale(.97)`. Com mouse, os botões marcados com `data-magnetic` seguem o cursor (0.45s, `power3.out`)
 - Rótulo de seção (`.label`): número em mono, traço de 28px e nome
 - Lista de trabalhos (`.job`): cabeçalho é um `<button>` com `aria-expanded`; o corpo abre animando `grid-template-rows` de `0fr` para `1fr` em 0.5s. No hover, um fundo sobe de baixo (`scaleY`)
 - Cartão de métrica (`.cursor-card`): segue o cursor sobre a lista de trabalhos, mostra o `data-metric` da empresa. Escondido em telas de toque
 - Grade de empresas (`.logo-grid`): as onze empresas aparecem escritas, seguidas de uma célula com um "+" desenhado em CSS ("Next company"), que leva ao Contato e gira 90° no hover, todas no mesmo tamanho e peso, sem logo
-- Parceiros (`.partners`): seção em fundo `--leaf` com texto de agradecimento e os sete logos oficiais (Airbus, Capgemini Engineering, Vodafone, PagBank, Vivo, Vetta e April Seguros) numa faixa de 7 colunas (4 no tablet, 2 no celular, com o último ocupando a linha inteira). O arquivo em `assets/logos/` é usado como máscara CSS, e a cor vem de `--paper`, sem a cor original da marca. `--r` é a proporção do desenho e `--k` corrige o tamanho óptico de cada logo. No hover, o logo sobe 4px e fica com opacidade total
+- Parceiros (`.partners`): seção em fundo `--leaf` com texto de agradecimento e os sete logos oficiais (Airbus, Capgemini Engineering, Vodafone, PagBank, Vivo, Vetta e April Seguros) numa faixa de 7 colunas (4 no tablet, 2 no celular, com o último ocupando a linha inteira). O arquivo em `assets/logos/` entra como `<img>` e já traz a cor `paper` (`#ECEAE3`) no próprio SVG, sem a cor original da marca; se a paleta mudar, trocar também nos arquivos. Não usar como máscara CSS: o Chrome bloqueia quando a página é aberta direto da pasta. `--r` é a proporção do desenho e `--k` corrige o tamanho óptico de cada logo. No hover, o logo sobe 4px e fica com opacidade total
 - Cartão de certificado (`.cert`): número, título, emissor, ID e link "Verify" para a página pública de verificação
+- Download do CV: no hero, link de texto sublinhado (`.cv-link`) depois dos dois botões; no Contato, botão `--line-light` ao lado do botão do LinkedIn. O ícone é uma seta para baixo com traço de 1.5 (`.btn__down`), que desce 2px no hover. O PDF abre em nova aba
+- Endereço do LinkedIn (`.contact__url`): escrito por extenso em `shirt`, sublinhado, entre o título do Contato e os botões
+- CV em PDF (`cv-src/cv.css`): A4, três páginas, lateral de 58mm em `leaf` com texto em `paper` e rótulos em `shirt`; coluna principal em tom mais claro que o papel do site (`#FBFAF7`), para imprimir bem. Foto quadrada no topo da lateral da primeira página, Archivo no texto, JetBrains Mono em datas e tecnologias, Instrument Serif só na especialidade abaixo do título
 - Links de texto: sublinhado de 1px que cresce da esquerda no hover
 - Seletor de idioma: dois botões EN/PT com `aria-pressed`; a troca faz um fade de 0.16s para fora e 0.28s para dentro
 
