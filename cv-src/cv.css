@@ -1,0 +1,88 @@
+/* CV em A4, impresso em PDF pelo Chrome (ver build.sh).
+   Tokens repetidos de css/style.css: se a paleta mudar lá, mudar aqui. */
+@page { size: A4; margin: 0; }
+
+:root {
+  --paper: #ECEAE3;
+  --ink: #121411;
+  --ink-2: #33372F;
+  --muted: #5F635B;
+  --line: #CFCDC5;
+  --leaf: #2F4D38;
+  --shirt: #A9C7C5;
+  --sheet: #FBFAF7;
+  --line-leaf: #587062;
+
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-serif: "Instrument Serif", "Times New Roman", serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  --side: 58mm;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #8E938B; color: var(--ink); font: 400 9pt/1.42 var(--f-display); word-spacing: .05em; text-wrap: pretty; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+.nb { white-space: nowrap; }
+a { color: inherit; text-decoration: none; }
+em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--leaf); }
+
+/* Uma .page por folha. No HTML a coluna principal vem antes da lateral,
+   para o texto extraído do PDF seguir a ordem de leitura. */
+.page {
+  position: relative;
+  width: 210mm; height: 297mm; overflow: hidden;
+  display: grid; grid-template-columns: var(--side) 1fr;
+  background: var(--sheet);
+  break-after: page;
+}
+.page:last-child { break-after: auto; }
+.main { grid-column: 2; grid-row: 1; padding: 12mm 12mm 14mm 11mm; }
+.side { grid-column: 1; grid-row: 1; background: var(--leaf); color: var(--paper); padding: 12mm 7mm 10mm 8mm; display: flex; flex-direction: column; gap: 6.5mm; }
+.side--photo { padding-top: 0; }
+.photo { display: block; width: var(--side); height: var(--side); margin: 0 -7mm 0 -8mm; object-fit: cover; }
+
+/* Abertura */
+.name { font-size: 40pt; line-height: .95; font-weight: 700; letter-spacing: -.03em; word-spacing: .08em; }
+.title { margin-top: 3.5mm; font-size: 13pt; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; }
+.title em { display: block; font-size: 15pt; }
+.place { margin-top: 1.5mm; color: var(--muted); }
+.summary { margin-top: 5mm; color: var(--ink-2); }
+.summary p + p { margin-top: 2mm; }
+
+/* Experiência */
+.h + .job { margin-top: 3.5mm; }
+.h { font-size: 17pt; line-height: 1.1; font-weight: 600; letter-spacing: -.025em; }
+.main .h { margin-top: 5.5mm; padding-top: 4.5mm; border-top: .25mm solid var(--line); }
+.job { margin-top: 5mm; break-inside: avoid; }
+.page--next .job:first-child { margin-top: 0; }
+.job__top { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; }
+.job__co { font-size: 13pt; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
+.job__when { flex: none; font: 400 7.8pt/1.3 var(--f-mono); color: var(--leaf); }
+.job__role { margin-top: .4mm; font-weight: 500; }
+.job__role span { font-weight: 400; color: var(--muted); }
+.job__list { margin-top: 1.6mm; color: var(--ink-2); }
+/* Marcador dentro do fluxo: com position, o PDF joga os tópicos para o fim do texto extraído */
+.job__list li { padding-left: 4mm; text-indent: -4mm; }
+.job__list li + li { margin-top: .7mm; }
+.job__list li::before { content: ""; display: inline-block; width: 2mm; height: .25mm; margin-right: 2mm; vertical-align: .28em; background: var(--leaf); }
+.job__stack { margin-top: 1.6mm; font: 400 7.2pt/1.45 var(--f-mono); word-spacing: 0; color: var(--muted); }
+
+/* Lateral */
+.side h2 { font-size: 12pt; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; padding-bottom: 2mm; margin-bottom: 2.6mm; border-bottom: .25mm solid var(--line-leaf); }
+.side h3 { margin-top: 2.2mm; font-size: 8.4pt; font-weight: 400; color: var(--shirt); }
+.side h2 + h3 { margin-top: 0; }
+.side p, .side li, .side dd { font-size: 8.6pt; line-height: 1.42; }
+.side li + li { margin-top: 1mm; }
+.side dt { font-size: 8.4pt; color: var(--shirt); }
+.side dd + dt { margin-top: 1.6mm; }
+.side .pairs { display: grid; grid-template-columns: auto 1fr; gap: 1mm 4mm; align-items: baseline; }
+.side .pairs dt { margin: 0; }
+.side small { display: block; font-size: 8pt; color: var(--shirt); }
+.side .certs { margin-top: 4mm; }
+.certs li + li { margin-top: 2.2mm; }
+.certs a { text-decoration: underline; text-decoration-color: var(--line-leaf); text-underline-offset: .6mm; }
+
+.foot { position: absolute; right: 12mm; bottom: 7mm; left: calc(var(--side) + 11mm); display: flex; justify-content: space-between; font: 400 7.4pt/1 var(--f-mono); color: var(--muted); }
