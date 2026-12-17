@@ -15,15 +15,15 @@ window.I18N_PT = {
   'hero.status': 'Aberto a vagas full-stack com IA',
   'hero.loc': 'Aveiro, Portugal',
   'hero.role': 'Desenvolvedor Full-Stack de IA Generativa · Especialista em Front-end',
-  'hero.lead': 'Crio produtos com IA generativa de ponta a ponta, <em>com o front-end como especialidade.</em>',
-  'hero.sub': 'React e Next.js na Vodafone, no PagBank e na Vivo, com Node.js e Python no servidor. Em 2026 concluí <strong>oito cursos da Anthropic</strong> sobre Claude Code e o Model Context Protocol.',
+  'hero.lead': 'Crio produtos com IA generativa de ponta a ponta, <em>com o <span class="nb">front-end</span> como especialidade.</em>',
+  'hero.sub': 'Lidero <strong>dez desenvolvedores na Airbus</strong>, com React no front-end e PHP no back-end. Antes, React e Next.js na Vodafone, no PagBank e na Vivo. Em 2026 concluí <strong>oito cursos da Anthropic</strong> sobre Claude Code e o Model Context Protocol.',
   'hero.cta1': 'Falar comigo no LinkedIn',
   'hero.cta2': 'Ver meu trabalho',
   'hero.alt': 'Yuri Basilio, retrato em frente a folhas de figueira',
   'hero.scroll': 'Role',
 
   'intro.label': 'Em poucas linhas',
-  'intro.text': 'Comecei em 2012, fazendo sistemas de reserva e lojas virtuais para pequenas empresas em Brasília. Desde então liderei <mark>oito desenvolvedores na Vodafone</mark>, tirei o <mark>PagBank do AngularJS</mark> e ajudei a reconstruir uma plataforma agrícola usada por <mark>30 mil pessoas</mark>. Hoje trabalho com <mark>IA generativa</mark> em todas as camadas, das chamadas ao modelo no servidor até a interface pela qual as pessoas julgam o resultado.',
+  'intro.text': 'Comecei em 2012, fazendo sistemas de reserva e lojas virtuais para pequenas empresas em Brasília. Desde então liderei <mark>oito desenvolvedores na Vodafone</mark>, tirei o <mark>PagBank do AngularJS</mark> e ajudei a reconstruir uma plataforma agrícola usada por <mark>30 mil pessoas</mark>. Hoje lidero <mark>dez desenvolvedores na Airbus</mark>, numa plataforma que calcula quanto trabalho novo cada projeto consegue assumir. Também trabalho com <mark>IA generativa</mark> em todas as camadas, das chamadas ao modelo no servidor até a interface pela qual as pessoas julgam o resultado.',
 
   'clients.label': 'Empresas',
   'clients.title': 'Quatorze anos, <em>onze empresas.</em>',
@@ -152,6 +152,10 @@ window.I18N_PT = {
   'contact.big': 'Vamos conversar',
   'contact.cta': 'Falar comigo no LinkedIn',
   'contact.note': 'Em português ou em inglês.',
+
+  /* CV: o arquivo baixado segue a língua selecionada */
+  'cv.cta': 'Baixar CV (PDF)',
+  'cv.href': 'assets/cv/Yuri-Basilio-CV-PT.pdf',
 
   'footer.made': 'Feito à mão em HTML, CSS e GSAP',
   'footer.top': 'Voltar ao topo ↑'
