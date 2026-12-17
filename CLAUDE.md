@@ -4,7 +4,7 @@
 
 Site-perfil profissional de Yuri Basilio, desenvolvedor full-stack de IA generativa com especialidade em front-end, baseado em Aveiro, Portugal. Funciona como um profile: apresenta carreira, resultados, stack e certificações para recrutadores e empresas, e leva a conversa para o LinkedIn.
 
-O site é uma extensão do perfil do LinkedIn (https://www.linkedin.com/in/yuribasilio/). Não tem formulário, e-mail nem outro canal de contato. Toda ação de contato termina no LinkedIn.
+O site é uma extensão do perfil do LinkedIn (https://www.linkedin.com/in/yuribasilio/). Não tem formulário, e-mail nem outro canal de contato na página. Toda ação de contato termina no LinkedIn. O e-mail aparece só dentro do CV em PDF, por decisão do Yuri; o celular não entra em lugar nenhum.
 
 ## Documentos do projeto
 
@@ -34,6 +34,7 @@ Sempre que um pedido se encaixar numa linha abaixo, acionar a skill corresponden
 Regras:
 
 - Texto: `copywriting` define mensagem e ordem; `humanizer` faz a revisão final. As duas sempre, a menos que o Yuri peça para pular
+- Site e CV andam juntos: sempre que um texto do site mudar, ajustar também o CV em PDF, na mesma tarefa e nas duas línguas. Editar `cv-src/cv-en.html` e `cv-src/cv-pt.html`, rodar `bash cv-src/build.sh` e conferir todas as páginas. Se o trecho não existir no CV (botão, rótulo, título de seção), dizer isso na resposta em vez de pular em silêncio
 - Design: seguir `DESIGN.md`. A `impeccable` lê esse arquivo; se o visual mudar, atualizar o `DESIGN.md` no mesmo commit
 - Git: não rodar `git switch -c`, `git commit` ou `git push` por fora das skills. Elas aplicam o padrão do `BRANCHING.md`
 - Quando um pedido envolve mais de uma área (por exemplo, uma seção nova com texto e animação), acionar as skills de cada área
@@ -60,7 +61,7 @@ Links que apontam para o LinkedIn hoje, todos com `target="_blank" rel="noopener
 | --- | --- |
 | Botão principal do hero ("Message me on LinkedIn") | perfil |
 | Link grande da seção Contato | perfil |
-| Botão da seção Contato | perfil |
+| Endereço escrito (`.contact__url`) e botão da seção Contato | perfil |
 | Quatro notas de estudo na seção Certificações | `recent-activity/all/` |
 
 Regras:
@@ -81,14 +82,18 @@ css/style.css       estilos, tokens de cor e tipografia
 js/i18n.js          traduções para pt-BR (window.I18N_PT)
 js/main.js          idioma, relógio, animações e interações
 assets/img/         retratos, avatar (favicon) e foto de Portugal
-assets/logos/       logos oficiais das sete empresas da seção Parceiros (uma cor, usados como máscara)
+assets/logos/       logos oficiais das sete empresas da seção Parceiros (uma cor, `#ECEAE3` no próprio SVG)
+assets/cv/          CV em PDF, um por língua; são os arquivos que o visitante baixa
+cv-src/             fonte do CV (cv-en.html, cv-pt.html, cv.css) e build.sh; não vai para o ar
 ```
+
+CV: editar os dois HTML em `cv-src/` e rodar `bash cv-src/build.sh`, que gera os PDFs com o Chrome instalado. Cada `.page` é uma folha A4 com altura fixa, e o que passar dela é cortado: conferir todas as páginas das duas línguas depois de mudar o texto. O hero e o Contato têm o link do CV, que abre o PDF em nova aba (sem o atributo `download`, a pedido do Yuri) e segue a língua selecionada (`data-i18n-href`, chave `cv.href`).
 
 Para rodar: `python3 -m http.server 8000` na raiz e abrir `http://localhost:8000`.
 
 Seções, nesta ordem: Em poucas linhas, Empresas, Resultados, Experiência (2012 a 2026), Parceiros, Sobre, Stack, Certificações, Localização e Contato.
 
-Idiomas: inglês no HTML, pt-BR em `js/i18n.js` com a mesma chave (`data-i18n`, `data-i18n-html`, `data-i18n-alt`). Todo texto novo existe nas duas línguas. A ordem de escolha é `?lang=` na URL, depois `localStorage` (`yb-lang`), depois inglês.
+Idiomas: inglês no HTML, pt-BR em `js/i18n.js` com a mesma chave (`data-i18n`, `data-i18n-html`, `data-i18n-alt`, `data-i18n-aria`, `data-i18n-href`). Todo texto novo existe nas duas línguas. A ordem de escolha é `?lang=` na URL, depois `localStorage` (`yb-lang`), depois inglês.
 
 GSAP 3.13, ScrollTrigger e Lenis 1.3.4 vêm do jsDelivr. O site precisa funcionar sem eles e respeitar `prefers-reduced-motion`.
 
