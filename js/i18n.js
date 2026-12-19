@@ -102,7 +102,7 @@ window.I18N_PT = {
 
   'partners.label': 'Parceiros',
   'partners.title': 'Obrigado aos <em>grandes parceiros.</em>',
-  'partners.body': 'Na Airbus, liderei um time de dez pessoas no programa Canopy, e na Capgemini Engineering sou tech lead e people manager. A Vodafone me deu oito desenvolvedores para liderar, e o PagBank me confiou a migração dos micro-frontends de AngularJS para Next.js. <strong>Na Vivo, trabalhei pela primeira vez como arquiteto de soluções</strong>, desenhando um app de mindfulness com os times de back-end, web e mobile. Na Vetta e na April Seguros, participei de produtos com usuários reais na Alemanha e no Brasil. Aprendi boa parte do que sei dentro dessas sete empresas e sou grato pela oportunidade.',
+  'partners.body': 'Na Airbus, liderei um time de dez pessoas no programa Canopy, e na Capgemini Engineering sou tech lead e people manager. A Vodafone me deu oito desenvolvedores para liderar, e o PagBank me confiou a migração dos micro-frontends de AngularJS para Next.js. <strong>Na Vivo, trabalhei como arquiteto de soluções</strong>, desenhando um app de mindfulness com os times de back-end, web e mobile. Na Vetta e na April Seguros, participei de produtos com usuários reais na Alemanha e no Brasil. Aprendi boa parte do que sei dentro dessas sete empresas e sou grato pela oportunidade.',
 
   'about.label': 'Sobre',
   'about.title': 'Formação em comunicação, <em>carreira em engenharia.</em>',
