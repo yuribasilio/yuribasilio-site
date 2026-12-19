@@ -16,14 +16,14 @@ window.I18N_PT = {
   'hero.loc': 'Aveiro, Portugal',
   'hero.role': 'Desenvolvedor Full-Stack de IA Generativa · Especialista em Front-end',
   'hero.lead': 'Crio produtos com IA generativa de ponta a ponta, <em>com o <span class="nb">front-end</span> como especialidade.</em>',
-  'hero.sub': 'Lidero <strong>dez desenvolvedores na Airbus</strong>, com React no front-end e PHP no back-end. Antes, React e Next.js na Vodafone, no PagBank e na Vivo. Em 2026 concluí <strong>oito cursos da Anthropic</strong> sobre Claude Code e o Model Context Protocol.',
+  'hero.sub': 'Em 2026, liderei <strong>dez desenvolvedores na Airbus</strong>, com React no front-end e PHP no back-end. Antes, React e Next.js na Vodafone, no PagBank e na Vivo. No mesmo ano, concluí <strong>oito cursos da Anthropic</strong> sobre Claude Code e o Model Context Protocol.',
   'hero.cta1': 'Falar comigo no LinkedIn',
   'hero.cta2': 'Ver meu trabalho',
   'hero.alt': 'Yuri Basilio, retrato em frente a folhas de figueira',
   'hero.scroll': 'Role',
 
   'intro.label': 'Em poucas linhas',
-  'intro.text': 'Comecei em 2012, fazendo sistemas de reserva e lojas virtuais para pequenas empresas em Brasília. Desde então liderei <mark>oito desenvolvedores na Vodafone</mark>, tirei o <mark>PagBank do AngularJS</mark> e ajudei a reconstruir uma plataforma agrícola usada por <mark>30 mil pessoas</mark>. Hoje lidero <mark>dez desenvolvedores na Airbus</mark>, numa plataforma que calcula quanto trabalho novo cada projeto consegue assumir. Também trabalho com <mark>IA generativa</mark> em todas as camadas, das chamadas ao modelo no servidor até a interface pela qual as pessoas julgam o resultado.',
+  'intro.text': 'Comecei em 2012, fazendo sistemas de reserva e lojas virtuais para empresas de Brasília. Desde então liderei <mark>oito desenvolvedores na Vodafone</mark>, tirei o <mark>PagBank do AngularJS</mark> e ajudei a reconstruir uma plataforma agrícola usada por <mark>30 mil pessoas</mark>. Em 2026, liderei <mark>dez desenvolvedores na Airbus</mark>, numa plataforma que calculava quanto trabalho novo cada projeto conseguia assumir. Também trabalho com <mark>IA generativa</mark> em todas as camadas, das chamadas ao modelo no servidor até a interface pela qual as pessoas julgam o resultado.',
 
   'clients.label': 'Empresas',
   'clients.title': 'Quatorze anos, <em>onze empresas.</em>',
@@ -48,11 +48,10 @@ window.I18N_PT = {
   'work.label': 'Experiência',
   'work.title': 'Trabalho, <em>de 2012 a 2026.</em>',
 
-  'y.since26': 'Desde 2026',
   'y.since23': 'Desde 2023',
   'w11.role': 'Desenvolvedor Front-end Sênior',
   'w11.where': 'Toulouse, França · Remoto',
-  'w11.desc': 'Lidero um time de dez desenvolvedores no programa Canopy WP1, no back-end e no front-end. Construímos uma plataforma de planejamento de capacidade que calcula, projeto a projeto, quanto trabalho novo cada time consegue assumir, para que ninguém fique parado nem seja alocado duas vezes. Specs, planos e implementação passam pelo GitHub Spec Kit, com React no front-end e PHP com CodeIgniter 4 no back-end.',
+  'w11.desc': 'Liderei um time de dez desenvolvedores no programa Canopy WP1, no back-end e no front-end. Construímos uma plataforma de planejamento de capacidade que calculava, projeto a projeto, quanto trabalho novo cada time conseguia assumir, para que ninguém ficasse parado nem fosse alocado duas vezes. Specs, planos e implementação passaram pelo GitHub Spec Kit, com React no front-end e PHP com CodeIgniter 4 no back-end.',
   'w12.role': 'Engenheiro de Software Sênior',
   'w12.where': 'Porto · Híbrido',
   'w12.desc': 'Tech lead em vários projetos de clientes, orientando decisões de arquitetura e boas práticas de engenharia. Como people manager, acompanho a carreira, o desempenho e o bem-estar do time, e ajudo a desenhar soluções para problemas técnicos difíceis de clientes corporativos.',
@@ -88,7 +87,7 @@ window.I18N_PT = {
   'w10.where': 'Brasília · Presencial',
   'w10.desc': 'Onde tudo começou: sistemas de reserva, lojas virtuais e painéis internos para pequenas empresas, em JavaScript puro, jQuery, Python e PHP.',
 
-  'm.airbus': 'devs no time',
+  'm.airbus': 'devs liderados',
   'm.capgemini': 'tech lead e people manager',
   'm.vodafone': 'devs no time',
   'm.pagbank': 'mais rápido',
@@ -103,7 +102,7 @@ window.I18N_PT = {
 
   'partners.label': 'Parceiros',
   'partners.title': 'Obrigado aos <em>grandes parceiros.</em>',
-  'partners.body': 'Na Airbus, lidero um time de dez pessoas no programa Canopy, e na Capgemini Engineering sou tech lead e people manager. A Vodafone me deu oito desenvolvedores para liderar, e o PagBank me confiou a migração dos micro-frontends de AngularJS para Next.js. <strong>Na Vivo, trabalhei pela primeira vez como arquiteto de soluções</strong>, desenhando um app de mindfulness com os times de back-end, web e mobile. Na Vetta e na April Seguros, participei de produtos com usuários reais na Alemanha e no Brasil. Aprendi boa parte do que sei dentro dessas sete empresas e sou grato pela oportunidade.',
+  'partners.body': 'Na Airbus, liderei um time de dez pessoas no programa Canopy, e na Capgemini Engineering sou tech lead e people manager. A Vodafone me deu oito desenvolvedores para liderar, e o PagBank me confiou a migração dos micro-frontends de AngularJS para Next.js. <strong>Na Vivo, trabalhei pela primeira vez como arquiteto de soluções</strong>, desenhando um app de mindfulness com os times de back-end, web e mobile. Na Vetta e na April Seguros, participei de produtos com usuários reais na Alemanha e no Brasil. Aprendi boa parte do que sei dentro dessas sete empresas e sou grato pela oportunidade.',
 
   'about.label': 'Sobre',
   'about.title': 'Formação em comunicação, <em>carreira em engenharia.</em>',
@@ -163,7 +162,7 @@ window.I18N_PT = {
 
 /* Rótulos do cartão que segue o cursor na lista de experiência (inglês) */
 window.I18N_EN_METRIC = {
-  'm.airbus': 'devs on the team',
+  'm.airbus': 'devs led',
   'm.capgemini': 'tech lead & people manager',
   'm.vodafone': 'devs on the team',
   'm.pagbank': 'faster pages',
